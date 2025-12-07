@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.marquee-vertical {
+  display: flex;
+  flex-direction: column;
+  animation: marqueeY 12s linear infinite;
+}
+
+@keyframes marqueeY {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+.crm-animation-wrapper:before {
+  content: "";
+  z-index: 0;
+  background: linear-gradient(
+      135deg,
+      #837de3 0%,
+      #7c3aed 25%,
+      #f093fb 50%,
+      #aaafc4 75%,
+      #764ba2 100%
+    )
+    0 0 / 400% 400%;
+  animation: 15s infinite gradientShift;
+  position: absolute;
+  inset: 0;
+}
+.crm-animation-wrapper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(
+      2px 2px at 20px 30px,
+      rgba(255, 255, 255, 0.3),
+      transparent
+    ),
+    radial-gradient(2px 2px at 40px 70px, rgba(255, 255, 255, 0.2), transparent),
+    radial-gradient(1px 1px at 90px 40px, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(
+      1px 1px at 130px 80px,
+      rgba(255, 255, 255, 0.2),
+      transparent
+    );
+  background-repeat: repeat;
+  background-size: 150px 100px;
+  animation: particleFloat 15s linear infinite;
+  z-index: 1;
+}
+
+.crm-animation-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 0o;
+  font-size: 18px;
+  font-weight: 600;
+  flex-wrap: wrap;
+  position: relative;
+  /* padding: 1.5rem; */
+  border-radius: 20px;
+  max-width: 600px;
+  overflow: hidden;
+  z-index: 0;
+  font-family: "exo 2";
+}
+
+.crm-animate-container {
+  height: 70px;
+  width: 250px;
+  overflow: hidden;
+  position: relative;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  z-index: 3;
+}
+
+.crm-text {
+  color: white;
+  opacity: 0.95;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 3;
+  position: relative;
+}
+
+@keyframes scrollInfinite {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.scroll-track {
+  display: flex;
+  animation: scrollInfinite 25s linear infinite;
+}
